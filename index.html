@@ -1,1 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demiray Tesbihçilik | Orijinal Kehribar, Sıkma Kehribar, Taraftar Tesbihleri</title>
+<meta name="description" content="Demiray Tesbihçilik: orijinal kehribar, sıkma kehribar ve taraftar tesbihleri. 2020’den beri tesbih sevdasıyla. Sipariş için Instagram’dan ulaşın.">
 
+<!-- Yazı tipleri (internet yoksa otomatik olarak yedek yazı tipleri kullanılır) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   1) RENKLER VE YAZI TİPLERİ  (istediğin rengi buradan değiştirebilirsin)
+   ========================================================== */
+:root{
+  --kahve-950:#180e08;   /* en koyu arka plan */
+  --kahve-900:#22140b;   /* ana arka plan */
+  --kahve-800:#2f1c10;   /* kutular */
+  --kahve-700:#43291a;   /* kutu kenarlıkları */
+  --kahve-500:#8a5a36;   /* yumuşak kahve */
+  --bal:#e3a63c;         /* kehribar / bal rengi (vurgu) */
+  --bal-acik:#f6cf84;    /* açık kehribar */
+  --krem:#f3e5cd;        /* yazı rengi */
+  --krem-soluk:#c9b698;  /* ikinci yazı rengi */
+
+  --baslik:"Fraunces", "Georgia", "Times New Roman", serif;
+  --metin:"Figtree", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ==========================================================
+   2) GENEL AYARLAR
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--kahve-900);
+  color:var(--krem);
+  font-family:var(--metin);
+  font-size:1.0625rem;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bal);outline-offset:3px;border-radius:4px}
+.kap{width:min(1120px,92%);margin-inline:auto}
+section{padding:5.5rem 0}
+h1,h2,h3{font-family:var(--baslik);font-weight:600;line-height:1.15;color:var(--krem)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:1rem}
+h3{font-size:1.35rem;margin-bottom:.5rem}
+p{max-width:62ch}
+.soluk{color:var(--krem-soluk)}
+
+/* Düğmeler */
+.dugme{
+  display:inline-block;padding:.85rem 1.5rem;border-radius:999px;
+  font-weight:600;text-decoration:none;border:2px solid var(--bal);
+  background:var(--bal);color:var(--kahve-950);cursor:pointer;font-family:inherit;font-size:1rem;
+  transition:background .2s,color .2s;
+}
+.dugme:hover{background:var(--bal-acik);border-color:var(--bal-acik)}
+.dugme.ikinci{background:transparent;color:var(--bal)}
+.dugme.ikinci:hover{background:var(--bal);color:var(--kahve-950)}
+
+/* ==========================================================
+   3) ÜST MENÜ
+   ========================================================== */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(24,14,8,.94);
+  border-bottom:1px solid var(--kahve-700);
+  backdrop-filter:blur(6px);
+}
+.menu{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:1rem}
+.logo{font-family:var(--baslik);font-size:1.35rem;font-weight:700;text-decoration:none;color:var(--bal)}
+nav ul{display:flex;gap:1.4rem;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--krem-soluk);font-weight:500;font-size:.98rem}
+nav a:hover{color:var(--bal)}
+
+/* ==========================================================
+   4) ANA GİRİŞ (HERO)
+   ========================================================== */
+.hero{
+  padding:4.5rem 0 5rem;
+  background:
+    radial-gradient(ellipse at 78% 40%, rgba(227,166,60,.16), transparent 55%),
+    var(--kahve-900);
+}
+.hero .kap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);margin-bottom:1.2rem}
+.hero p{font-size:1.15rem;color:var(--krem-soluk);margin-bottom:2rem}
+.hero .dugmeler{display:flex;gap:.9rem;flex-wrap:wrap}
+#tesbihCizim{width:100%;max-width:420px;margin-inline:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+
+/* ==========================================================
+   5) HAKKIMIZDA
+   ========================================================== */
+.hakkimizda{background:var(--kahve-950)}
+.hakkimizda .kap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.hakkimizda .metin p{margin-bottom:1.1rem}
+.sozler{
+  border-left:4px solid var(--bal);
+  padding:.4rem 0 .4rem 1.4rem;
+  font-family:var(--baslik);font-size:1.45rem;line-height:1.4;color:var(--bal-acik);
+}
+
+/* ==========================================================
+   6) KOLEKSİYON (3 KUTU)
+   ========================================================== */
+.koleksiyon-giris{margin-bottom:2.5rem}
+.kutu{
+  background:var(--kahve-800);
+  border:1px solid var(--kahve-700);
+  border-radius:18px;
+  padding:2rem;
+  margin-bottom:2rem;
+  display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;align-items:start;
+}
+.kutu:nth-of-type(even){grid-template-columns:1.2fr .8fr}
+.kutu:nth-of-type(even) .kutu-yazi{order:2}
+.kutu-yazi p{color:var(--krem-soluk);margin-bottom:1.2rem}
+.etiket{
+  display:inline-block;font-size:.85rem;font-weight:600;
+  padding:.2rem .75rem;border-radius:999px;margin-bottom:.8rem;
+  background:var(--kahve-700);color:var(--bal-acik);
+}
+.galeri{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.foto{
+  aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  background:var(--kahve-950);border:1px solid var(--kahve-700);
+  display:flex;align-items:center;justify-content:center;
+  cursor:zoom-in;padding:0;
+}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.foto:hover img{transform:scale(1.05)}
+.foto.bos{cursor:default;flex-direction:column;text-align:center;padding:1rem;color:var(--krem-soluk);font-size:.85rem;line-height:1.4}
+.foto.bos strong{color:var(--bal);display:block;margin-bottom:.3rem}
+
+/* Büyük fotoğraf penceresi */
+dialog{
+  border:none;background:transparent;max-width:min(92vw,900px);margin:auto;
+}
+dialog::backdrop{background:rgba(10,5,2,.88)}
+dialog img{max-height:86vh;margin:auto;border-radius:12px}
+dialog button{
+  position:absolute;top:-.5rem;right:-.5rem;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--bal);color:var(--kahve-950);font-size:1.4rem;cursor:pointer;font-weight:700
+}
+
+/* ==========================================================
+   7) TESBİH YAZILARI
+   ========================================================== */
+.yazilar{background:var(--kahve-950)}
+.yazi-liste{margin-top:2rem;max-width:780px}
+details{border-bottom:1px solid var(--kahve-700);padding:1.1rem 0}
+details:first-of-type{border-top:1px solid var(--kahve-700)}
+summary{
+  font-family:var(--baslik);font-size:1.3rem;font-weight:600;cursor:pointer;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--bal);font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:.9rem;color:var(--krem-soluk)}
+details ul{margin:.8rem 0 0 1.2rem;color:var(--krem-soluk)}
+details li{margin-bottom:.4rem}
+
+/* ==========================================================
+   8) İLETİŞİM (SADECE INSTAGRAM)
+   ========================================================== */
+.iletisim .kap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.iletisim-bilgi .dugmeler{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}
+.hesap{
+  font-family:var(--baslik);font-size:1.5rem;color:var(--bal-acik);margin-top:1.4rem;
+  word-break:break-all;
+}
+.adimlar{
+  background:var(--kahve-800);border:1px solid var(--kahve-700);
+  border-radius:18px;padding:1.8rem 2rem;
+}
+.adimlar h3{margin-bottom:1rem}
+.adimlar ol{margin-left:1.2rem;color:var(--krem-soluk)}
+.adimlar li{margin-bottom:.8rem;padding-left:.3rem}
+.adimlar li strong{color:var(--krem)}
+
+/* ==========================================================
+   9) ALT BİLGİ
+   ========================================================== */
+footer{background:var(--kahve-950);border-top:1px solid var(--kahve-700);padding:2rem 0;text-align:center;color:var(--krem-soluk);font-size:.95rem}
+footer a{color:var(--bal);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ==========================================================
+   10) TELEFON VE TABLET
+   ========================================================== */
+@media (max-width:820px){
+  section{padding:4rem 0}
+  .hero .kap,.hakkimizda .kap,.kutu,.kutu:nth-of-type(even),.iletisim .kap{grid-template-columns:1fr}
+  .kutu:nth-of-type(even) .kutu-yazi{order:0}
+  #tesbihCizim{max-width:300px}
+  nav ul{gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= ÜST MENÜ ================= -->
+<header>
+  <div class="kap menu">
+    <a class="logo" href="#ust">Demiray Tesbihçilik</a>
+    <nav aria-label="Ana menü">
+      <ul>
+        <li><a href="#hakkimizda">Hikâyemiz</a></li>
+        <li><a href="#koleksiyon">Tesbihler</a></li>
+        <li><a href="#yazilar">Tesbih Köşesi</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="ust">
+
+<!-- ================= ANA GİRİŞ ================= -->
+<section class="hero">
+  <div class="kap">
+    <div>
+      <h1>Elinde dururken huzur veren tesbihler</h1>
+      <p>Orijinal kehribar, sıkma kehribar ve taraftar tesbihleri. Her biri rengine, imamesine ve elde duruşuna bakılarak seçildi.</p>
+      <div class="dugmeler">
+        <a class="dugme" href="#koleksiyon">Tesbihlere bak</a>
+        <a class="dugme ikinci" href="#iletisim">Sipariş için yaz</a>
+      </div>
+    </div>
+    <!-- Tesbih çizimi aşağıdaki JavaScript ile çizilir -->
+    <svg id="tesbihCizim" viewBox="0 0 400 480" role="img" aria-label="Kehribar renginde 33 taneli bir tesbih çizimi"></svg>
+  </div>
+</section>
+
+<!-- ================= HAKKIMIZDA ================= -->
+<section class="hakkimizda" id="hakkimizda">
+  <div class="kap">
+    <div>
+      <h2>Bizim hikâyemiz</h2>
+      <p class="sozler">“İyi tesbih, eline aldığında seni rahat hissettiren tesbihtir.”</p>
+    </div>
+    <div class="metin">
+      <p>Merhaba, biz bir aile işiyiz. Babam 2020 yılında toptancılardan tesbih alarak bu işe başladı. İlk günden beri onun için tesbih sadece satılan bir ürün olmadı. Bir tesbihe bakarken önce rengini görür, imamesine bakar, sonra eline alır ve dokunuşuna kulak verir.</p>
+      <p>Zarifliği, elde duruşu, boncukların birbirine değişi, insana verdiği rahatlık… Babamın dikkatini çeken şeyler bunlar. En çok sevdiği tesbih ise kehribar. Eline aldığında hafifliğiyle, sıcaklığıyla ve zarif duruşuyla hemen fark ettiriyor kendini.</p>
+      <p>Bu siteyi, o sevgiyi sizinle de paylaşmak için kurduk. Burada gördüğünüz her tesbih, babamın elinden geçti ve beğenildi. Aradığınız bir renk, bir model ya da bir takım tesbihi varsa bize yazmanız yeterli. Sorularınızı seve seve cevaplarız, çünkü tesbihten konuşmak bizim en sevdiğimiz iş.</p>
+      <p><strong>Hoş geldiniz. Çay hazır, tesbihler de.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KOLEKSİYON ================= -->
+<section id="koleksiyon">
+  <div class="kap">
+    <div class="koleksiyon-giris">
+      <h2>Tesbihlerimiz</h2>
+      <p class="soluk">Üç bölümde topladık. Fotoğrafa tıklayarak büyütebilirsiniz. Beğendiğiniz modeli bize Instagram’dan yazabilirsiniz.</p>
+    </div>
+
+    <!-- Kutular JavaScript ile oluşturulur. Fotoğraf listesi aşağıdaki AYARLAR bölümünde. -->
+    <div id="kutular"></div>
+  </div>
+</section>
+
+<!-- ================= TESBİH YAZILARI ================= -->
+<section class="yazilar" id="yazilar">
+  <div class="kap">
+    <h2>Tesbih köşesi</h2>
+    <p class="soluk">Tesbih alırken merak edilenler, bakım önerileri ve biraz da sohbet.</p>
+
+    <div class="yazi-liste">
+
+      <details>
+        <summary>Kehribar nedir, neden bu kadar sevilir?</summary>
+        <p>Kehribar taş gibi görünse de aslında milyonlarca yıl önce yaşamış ağaçların reçinesinin zamanla sertleşmesiyle oluşan fosil bir reçinedir. Bu yüzden diğer taşlara göre çok hafiftir, elde sıcak hisseder ve uzun süre tutulduğunda yorgunluk yapmaz.</p>
+        <p>Rengi sarıdan baldan koyu konyağa kadar değişir. Her tesbihin deseni biraz farklıdır, o yüzden iki kehribar tesbih hiçbir zaman birebir aynı olmaz.</p>
+      </details>
+
+      <details>
+        <summary>Orijinal kehribar ile sıkma kehribar arasındaki fark</summary>
+        <p>Orijinal kehribarda boncuklar doğal kehribar parçasından işlenerek yapılır. Her boncuğun kendine ait deseni, çizgisi ve tonu vardır.</p>
+        <p>Sıkma kehribarda ise küçük kehribar parçaları ısı ve basınçla birleştirilerek sıkıştırılır ve boncuk haline getirilir. Daha düzgün ve daha eşit bir görünüm verir, genelde daha ulaşılabilir fiyatlıdır. İki türü de gerçek ve farklı özellikleriyle anlatmayı seviyoruz. Hangisinin size uygun olduğunu birlikte konuşabiliriz.</p>
+      </details>
+
+      <details>
+        <summary>Tesbih seçerken nelere bakmalı?</summary>
+        <ul>
+          <li><strong>Renk:</strong> Işıkta ve gün ışığında bakın. Bazı tonlar ışıkta çok değişir.</li>
+          <li><strong>İmame:</strong> Tesbihin başındaki uzun boncuktur, tesbihin yüzü gibidir. Boncuklarla uyumu önemlidir.</li>
+          <li><strong>Boncuk boyutu:</strong> Büyük elli biri için iri boncuk, küçük elli biri için ince boncuk daha rahat olur.</li>
+          <li><strong>Ağırlık:</strong> Uzun süre elde kalacaksa hafif olanı seçin.</li>
+          <li><strong>Dokunuş:</strong> Boncuklar çekilirken akıcı olmalı, ipin gerginliği ne çok sıkı ne çok gevşek olmalı.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Tesbih bakımı nasıl yapılır?</summary>
+        <ul>
+          <li>Kuru ve yumuşak bir bezle zaman zaman silin.</li>
+          <li>Parfüm, kolonya ve temizlik ürünlerinden uzak tutun, kehribarın yüzeyi bunlardan zarar görebilir.</li>
+          <li>Güneşte ve sıcak yerlerde uzun süre bırakmayın.</li>
+          <li>Anahtar ve sert eşyalarla aynı cebe koymayın, tesbihe özel bir kılıfta saklayın.</li>
+          <li>Düzenli kullanılan tesbih, elin doğal yağıyla zamanla daha parlak ve güzel bir görünüm alır.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Taraftar tesbihi, tuttuğunuz takımın rengi elinizde</summary>
+        <p>Taraftar tesbihleri takımların renklerine göre hazırlanır. Maç günü yanınıza alabileceğiniz, tribünde de sokakta da gururla taşıyabileceğiniz bir tesbih. Taraftar olan bir sevdiğinize hediye olarak da çok güzel gider. Tuttuğunuz takımı bize yazın, elimizdeki modelleri gönderelim.</p>
+      </details>
+
+      <details>
+        <summary>Tesbih kaç taneden oluşur?</summary>
+        <p>En yaygın olanları 33 ve 99 taneli tesbihlerdir. Tesbihin ucunda bulunan uzun boncuğa imame denir. Günlük kullanımda 33’lük tesbihler daha pratik olduğu için çok tercih edilir.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= İLETİŞİM (SADECE INSTAGRAM) ================= -->
+<section class="iletisim" id="iletisim">
+  <div class="kap">
+    <div class="iletisim-bilgi">
+      <h2>Bize ulaşın</h2>
+      <p class="soluk">Beğendiğiniz tesbihin fotoğrafını görmek, fiyat öğrenmek ya da sipariş vermek için bize Instagram’dan yazabilirsiniz. Mesajlara en çok oradan bakıyoruz.</p>
+      <p class="hesap" id="instagramAd"></p>
+      <div class="dugmeler">
+        <a class="dugme" id="mesajDugme" href="#" target="_blank" rel="noopener">Instagram’dan mesaj gönder</a>
+        <a class="dugme ikinci" id="profilDugme" href="#" target="_blank" rel="noopener">Profile git</a>
+      </div>
+    </div>
+
+    <div class="adimlar">
+      <h3>Nasıl sipariş verilir?</h3>
+      <ol>
+        <li><strong>Beğendiğiniz tesbihi seçin.</strong> Sitedeki fotoğraflara ya da Instagram sayfamıza bakın.</li>
+        <li><strong>Bize mesaj gönderin.</strong> Hangi modeli istediğinizi, rengi veya tuttuğunuz takımı yazın.</li>
+        <li><strong>Fiyat ve ayrıntıları konuşalım.</strong> Size güncel fiyatı ve fotoğrafları gönderelim.</li>
+        <li><strong>Siparişiniz hazırlansın.</strong> Ödeme ve teslimat şeklini mesajlaşarak birlikte belirleyelim.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="kap">
+    <p>© <span id="yil"></span> Demiray Tesbihçilik. 2020’den beri tesbih sevdasıyla. <a id="altInstagram" href="#" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</footer>
+
+<!-- Büyük fotoğraf penceresi -->
+<dialog id="buyukPencere" aria-label="Büyük fotoğraf">
+  <button type="button" id="kapat" aria-label="Kapat">×</button>
+  <img id="buyukFoto" alt="">
+</dialog>
+
+<script>
+/* ==========================================================
+   AYARLAR: BURAYI KENDİNE GÖRE DEĞİŞTİREBİLİRSİN
+   ========================================================== */
+const AYARLAR = {
+  // Instagram kullanıcı adı (@ işareti olmadan)
+  instagramKullanici: "Adnan_Aydemir57",
+
+  // Üç kutu ve içindeki fotoğraflar.
+  // Fotoğrafları ilgili klasöre koy, dosya adlarını buraya yaz.
+  kutular: [
+    {
+      etiket: "Doğal ve eşsiz",
+      baslik: "Orijinal Kehribar",
+      aciklama: "Her boncuğu kendine özgü deseni ve rengiyle gelen, elde hafif ve sıcak duran doğal kehribar tesbihler.",
+      klasor: "images/orijinal-kehribar/",
+      fotograflar: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"]
+    },
+    {
+      etiket: "Düzgün ve ulaşılabilir",
+      baslik: "Sıkma Kehribar",
+      aciklama: "Kehribar parçalarının ısı ve basınçla birleştirilmesiyle yapılan, eşit ve düzgün görünümlü tesbihler.",
+      klasor: "images/sikma-kehribar/",
+      fotograflar: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"]
+    },
+    {
+      etiket: "Tribünün rengi",
+      baslik: "Taraftar Tesbihleri",
+      aciklama: "Tuttuğunuz takımın renklerinde hazırlanan, hem kendinize hem sevdiklerinize güzel bir hediye.",
+      klasor: "images/taraftar-tesbihleri/",
+      fotograflar: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"]
+    }
+  ]
+};
+
+/* ==========================================================
+   AŞAĞISI SİTENİN ÇALIŞMA KISMI (değiştirmene gerek yok)
+   ========================================================== */
+
+/* 1) Instagram bağlantıları */
+const profilLinki = "https://www.instagram.com/" + AYARLAR.instagramKullanici + "/";
+const mesajLinki = "https://ig.me/m/" + AYARLAR.instagramKullanici;
+
+document.getElementById("instagramAd").textContent = "@" + AYARLAR.instagramKullanici;
+document.getElementById("mesajDugme").href = mesajLinki;
+document.getElementById("profilDugme").href = profilLinki;
+document.getElementById("altInstagram").href = profilLinki;
+document.getElementById("yil").textContent = new Date().getFullYear();
+
+/* 2) Kutuları ve fotoğraf galerilerini oluştur */
+const kutularAlani = document.getElementById("kutular");
+const pencere = document.getElementById("buyukPencere");
+const buyukFoto = document.getElementById("buyukFoto");
+
+AYARLAR.kutular.forEach(function (kutu) {
+  const kart = document.createElement("article");
+  kart.className = "kutu";
+
+  const yazi = document.createElement("div");
+  yazi.className = "kutu-yazi";
+  yazi.innerHTML =
+    '<span class="etiket"></span><h3></h3><p></p>' +
+    '<a class="dugme ikinci" href="#iletisim">Bu modeller için yaz</a>';
+  yazi.querySelector(".etiket").textContent = kutu.etiket;
+  yazi.querySelector("h3").textContent = kutu.baslik;
+  yazi.querySelector("p").textContent = kutu.aciklama;
+
+  const galeri = document.createElement("div");
+  galeri.className = "galeri";
+
+  kutu.fotograflar.forEach(function (dosya, sira) {
+    const yol = kutu.klasor + dosya;
+    const dugme = document.createElement("button");
+    dugme.type = "button";
+    dugme.className = "foto";
+    dugme.setAttribute("aria-label", kutu.baslik + " fotoğraf " + (sira + 1) + " büyüt");
+
+    const resim = document.createElement("img");
+    resim.src = yol;
+    resim.alt = kutu.baslik + " tesbih fotoğrafı " + (sira + 1);
+    resim.loading = "lazy";
+
+    // Fotoğraf henüz eklenmediyse boş kutu göster
+    resim.addEventListener("error", function () {
+      dugme.className = "foto bos";
+      dugme.disabled = true;
+      dugme.innerHTML = "<span><strong>Fotoğraf ekle</strong>" + yol + "</span>";
+    });
+
+    // Tıklayınca büyüt
+    dugme.addEventListener("click", function () {
+      buyukFoto.src = yol;
+      buyukFoto.alt = resim.alt;
+      pencere.showModal();
+    });
+
+    dugme.appendChild(resim);
+    galeri.appendChild(dugme);
+  });
+
+  kart.appendChild(yazi);
+  kart.appendChild(galeri);
+  kutularAlani.appendChild(kart);
+});
+
+/* Büyük pencereyi kapatma */
+document.getElementById("kapat").addEventListener("click", function () { pencere.close(); });
+pencere.addEventListener("click", function (e) { if (e.target === pencere) pencere.close(); });
+
+/* 3) Hero bölümündeki tesbih çizimi: 33 kehribar boncuk + imame + püskül */
+(function tesbihCiz() {
+  const svg = document.getElementById("tesbihCizim");
+  const NS = "http://www.w3.org/2000/svg";
+  const merkezX = 200, merkezY = 175, yaricap = 130, boncukSayisi = 33;
+
+  function ekle(ad, ozellikler, ust) {
+    const el = document.createElementNS(NS, ad);
+    for (const k in ozellikler) { el.setAttribute(k, ozellikler[k]); }
+    (ust || svg).appendChild(el);
+    return el;
+  }
+
+  // Boncuk renk geçişi (kehribar görünümü)
+  const defs = ekle("defs", {});
+  const bg = ekle("radialGradient", { id: "boncuk", cx: "35%", cy: "30%", r: "75%" }, defs);
+  ekle("stop", { offset: "0%", "stop-color": "#ffe3a1" }, bg);
+  ekle("stop", { offset: "45%", "stop-color": "#e0952a" }, bg);
+  ekle("stop", { offset: "100%", "stop-color": "#6e3508" }, bg);
+
+  // İp
+  ekle("circle", { cx: merkezX, cy: merkezY, r: yaricap, fill: "none", stroke: "#5a3a22", "stroke-width": 2 });
+  ekle("line", { x1: merkezX, y1: merkezY + yaricap, x2: merkezX, y2: 400, stroke: "#5a3a22", "stroke-width": 2 });
+
+  // Boncuklar (alt tarafta imame için boşluk bırakılır)
+  const aralik = 360 / (boncukSayisi + 1);
+  for (let i = 1; i <= boncukSayisi; i++) {
+    const aci = (90 + i * aralik) * Math.PI / 180;
+    ekle("circle", {
+      cx: (merkezX + yaricap * Math.cos(aci)).toFixed(1),
+      cy: (merkezY + yaricap * Math.sin(aci)).toFixed(1),
+      r: 11.5, fill: "url(#boncuk)"
+    });
+  }
+
+  // İmame (uzun boncuk)
+  ekle("ellipse", { cx: merkezX, cy: merkezY + yaricap + 6, rx: 12, ry: 24, fill: "url(#boncuk)" });
+  // İmame ucu ve püskül
+  ekle("circle", { cx: merkezX, cy: 372, r: 7, fill: "url(#boncuk)" });
+  ekle("path", { d: "M200 380 L182 452 L218 452 Z", fill: "#8a5a36" });
+  ekle("path", { d: "M200 380 L192 452 M200 380 L200 452 M200 380 L208 452", stroke: "#43291a", "stroke-width": 1.5, fill: "none" });
+})();
+</script>
+</body>
+</html>
